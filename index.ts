@@ -7,8 +7,15 @@ import Lab5 from "./Lab5/index";
 import db from "./Kambaz/Database/index";
 import UserRoutes from "./Kambaz/Users/routes";
 import CourseRoutes from "./Kambaz/Courses/routes";
+import mongoose from "mongoose";
 import ModuleRoutes from "./Kambaz/Modules/routes";
+import Lab6 from "./Lab6/index";
+import "dotenv/config";
 const app = express();
+
+const CONNECTION_STRING =
+  process.env.DATABASE_CONNECTION_STRING || "mongodb://127.0.0.1:27017/kambaz";
+mongoose.connect(CONNECTION_STRING);
 app.use(
   cors({
     credentials: true,
@@ -33,5 +40,6 @@ UserRoutes(app, db);
 CourseRoutes(app, db);
 ModuleRoutes(app, db);
 Lab5(app);
+Lab6(app);
 Hello(app);
 app.listen(process.env.PORT || 4000);
