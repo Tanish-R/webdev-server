@@ -3,7 +3,7 @@ import { v4 as uuidv4 } from "uuid";
 
 export default function CoursesDao() {
   function findAllCourses() {
-    return model.find({}, { name: 1, description: 1 });
+    return model.find({}, { modules: 0 });
   }
   function findCourseById(courseId) {
     return model.findById(courseId);
