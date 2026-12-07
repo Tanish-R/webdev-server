@@ -88,7 +88,7 @@ export default function PazzaRoutes(app) {
   };
 
   // ---------- roster ----------
-  app.get("/api/courses/:cid/users", wrap(async (req, res) => {
+  app.get("/api/courses/:cid/pazza/roster", wrap(async (req, res) => {
     if (!(await authorize(req, res, req.params.cid))) return;
     res.json(await roster(req.params.cid));
   }));
