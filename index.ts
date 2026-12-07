@@ -10,6 +10,8 @@ import CourseRoutes from "./Kambaz/Courses/routes";
 import mongoose from "mongoose";
 import ModuleRoutes from "./Kambaz/Modules/routes";
 import "dotenv/config";
+import Lab6 from "./Lab6";
+import PazzaRoutes from "./Kambaz/Pazza/routes";
 const app = express();
 
 const CONNECTION_STRING =
@@ -39,5 +41,7 @@ UserRoutes(app);
 CourseRoutes(app, db);
 ModuleRoutes(app, db);
 Lab5(app);
+Lab6(app);
+PazzaRoutes(app);
 Hello(app);
 app.listen(process.env.PORT || 4000);
