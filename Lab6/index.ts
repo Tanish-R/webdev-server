@@ -22,6 +22,7 @@ export default function Lab6(app) {
     });
   };
   app.get("/lab6/connection", getConnectionStatus);
+  app.get("/lab6/status", getConnectionStatus);
 
   const findTodos = async (req, res) => {
     const { completed } = req.query;
