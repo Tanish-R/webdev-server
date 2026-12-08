@@ -123,6 +123,13 @@ export default function PazzaRoutes(app) {
     if (!(await authorize(req, res, folder.course as string, { instructorOnly: true }))) return;
     const name = (req.body.name ?? "").trim();
     if (!name) return res.status(400).json({ message: "Folder name is required" });
+    const dup = await FolderModel.exists({
+      course: folder.course,
+      _id: { $ne: folder._id },
+      name: new RegExp(`^${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`, "i"),
+    });
+    if (dup)
+      return res.status(400).json({ message: "A folder with that name already exists. Please choose a different name." });
     folder.name = name;
     await folder.save();
     res.json(folder);
@@ -225,8 +232,6 @@ export default function PazzaRoutes(app) {
     const text = (req.body.content ?? "").replace(/<[^>]*>/g, "").trim();
     if (!text) return res.status(400).json({ message: "Answer cannot be empty" });
     const role = roleOf(user);
-    if (await AnswerModel.exists({ post: post._id, authorRole: role }))
-      return res.status(409).json({ message: `This question already has a ${role} answer` });
     const answer = await AnswerModel.create({
       _id: uuidv4(), post: post._id, course: post.course,
       author: user._id, authorName: fullName(user), authorRole: role,
